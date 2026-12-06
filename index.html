@@ -24,7 +24,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
 
 <!-- ======================================================================
      RÉSEAUX SOCIAUX : le SEUL endroit à modifier.
@@ -175,6 +176,7 @@ header.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height
 
 /* ====== Héros ====== */
 #hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:112px 0 72px}
+@media(min-width:1024px){#hero{min-height:max(100svh,940px);padding:150px 0 130px}.hero-grid{margin-top:3.6rem}.hero-in h1{margin-top:1.8rem}}
 #gl{position:absolute;inset:0;width:100%;height:100%}
 #hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,11,.62) 0%,rgba(7,7,11,.18) 55%,rgba(7,7,11,0) 100%),linear-gradient(180deg,rgba(7,7,11,.5) 0%,rgba(7,7,11,0) 22%,rgba(7,7,11,0) 80%,rgba(7,7,11,.9) 100%)}
 @media(max-width:700px){#hero::after{background:linear-gradient(180deg,rgba(7,7,11,.8) 0%,rgba(7,7,11,.4) 52%,rgba(7,7,11,.05) 100%)}}
@@ -524,7 +526,8 @@ label{font-size:.85rem;color:var(--mut)}
 .fa{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 
 /* ====== Entreprise ====== */
-.ent{display:grid;gap:1.6rem 2rem}
+.ent{display:grid;gap:2.2rem 2rem}
+@media(min-width:1000px){#entreprise .card{padding:3.2rem 2.8rem!important;align-self:stretch;display:flex;align-items:center}#entreprise .ent{width:100%;gap:2.8rem 2rem}#entreprise .ent dd{font-size:1.05rem}#entreprise .egrid{align-items:stretch}}
 @media(min-width:640px){.ent{grid-template-columns:1fr 1fr}.ent .full{grid-column:1/-1}}
 .ent dt{font:500 .7rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .ent dd{margin-top:.35rem;color:#fff;font-weight:500;line-height:1.5}
@@ -612,6 +615,17 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
 .band-j .ulink{color:#031a1e;text-decoration-color:#031a1e}
 .band-j .ulink:hover{color:#000}
 .band-j .card{background:#0a0d12;border-color:rgba(3,26,30,.5);box-shadow:0 30px 60px -34px rgba(3,26,30,.6)}
+
+/* ===== Prestance : titres plus grands et un accent dominant par section ===== */
+h2.display{font-size:clamp(2.05rem,4.7vw,3.75rem);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin-top:1.3rem;max-width:16em}
+.lead{font-size:1.08rem;font-weight:400;color:#8f96a8;margin-top:1.4rem}
+.eyebrow{font-size:.72rem}
+.hero-in h1{font-size:clamp(2.4rem,6.8vw,5.5rem);letter-spacing:-.035em;font-weight:500;line-height:1.02}
+#expertises{--acc:var(--j)}#produits{--acc:var(--rt)}#demos{--acc:var(--j)}#terminal{--acc:var(--g)}#engagements{--acc:var(--rt)}#estimateur{--acc:var(--j)}#contact{--acc:var(--g)}
+#expertises,#produits,#demos,#terminal,#engagements,#estimateur,#contact{--c:var(--acc)}
+:is(#expertises,#produits,#demos,#terminal,#engagements,#estimateur,#contact) .eyebrow{color:var(--acc)}
+:is(#expertises,#produits,#demos,#terminal,#engagements,#estimateur,#contact) .eyebrow .stones i{background:var(--acc)}
+@media(max-width:700px){h2.display{font-size:clamp(1.85rem,8.4vw,2.4rem)}}
 </style>
 <script src="/doma/apk.js"></script>
 </head>
@@ -1272,7 +1286,6 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1326,7 +1339,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 }));
 
 /* ====== Héros 3D : vague de points aux trois couleurs du logo ====== */
-(function(){
+window.initHero3D=function(){
   const cv=$('gl');if(!window.THREE||!cv)return;
   const small=innerWidth<700,N=small?26:44,S=small?.62:.53,LOOK=small?4.4:1.5;
   let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true,powerPreference:small?'low-power':'default'});}catch(e){return;}
@@ -1369,7 +1382,11 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
   }
   new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
   frame();
-})();
+};
+(function(){const go=()=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';t.async=true;t.onload=()=>window.initHero3D();document.head.appendChild(t);};
+  const c=navigator.connection;if(c&&c.saveData)return;
+  const run=()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,600));
+  document.readyState==='complete'?run():addEventListener('load',run);})();
 
 /* ====== Terminal : simulation d'une revue de smart contract ====== */
 (function(){
