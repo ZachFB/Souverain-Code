@@ -95,8 +95,14 @@ svg.logo{display:block;overflow:visible;aspect-ratio:1008/116;width:auto;max-wid
 @keyframes stone{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.5);opacity:1}}
 h2.display{font-size:clamp(1.75rem,3.7vw,2.8rem);line-height:1.12;letter-spacing:-.01em;margin-top:1rem;max-width:20em}
 .lead{margin-top:1.1rem;max-width:40em;color:var(--mut);font-size:1.06rem;line-height:1.7}
-.gtxt{background:linear-gradient(100deg,var(--j),var(--g) 36%,var(--j) 60%,var(--rt));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gshift 7s ease-in-out infinite alternate}
-@keyframes gshift{to{background-position:100% 50%}}
+.gtxt{background:linear-gradient(90deg,transparent 33%,#5fe6f5 43%,#5fe6f5 57%,transparent 67%),linear-gradient(90deg,transparent 33%,#18d97b 43%,#18d97b 57%,transparent 67%),linear-gradient(90deg,transparent 33%,#ff4558 43%,#ff4558 57%,transparent 67%),linear-gradient(#e6e9f2,#e6e9f2);background-size:300% 100%,300% 100%,300% 100%,100% 100%;background-repeat:no-repeat;background-position:0% 0,0% 0,0% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sweep 9s linear infinite}
+@keyframes sweep{
+0%{background-position:100% 0,0% 0,0% 0,0 0}
+33.33%{background-position:0% 0,0% 0,0% 0,0 0}
+33.34%{background-position:0% 0,100% 0,0% 0,0 0}
+66.66%{background-position:0% 0,0% 0,0% 0,0 0}
+66.67%{background-position:0% 0,0% 0,100% 0,0 0}
+100%{background-position:0% 0,0% 0,0% 0,0 0}}
 
 /* ====== Boutons ====== */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.45rem;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap;cursor:pointer;transition:transform .25s,box-shadow .25s,filter .25s,background .25s,border-color .25s}
@@ -170,8 +176,8 @@ header.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height
 /* ====== Héros ====== */
 #hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:112px 0 72px}
 #gl{position:absolute;inset:0;width:100%;height:100%}
-#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 28% 42%,rgba(7,7,11,.86) 0%,rgba(7,7,11,.45) 58%,rgba(7,7,11,.95) 100%)}
-@media(max-width:700px){#hero::after{background:linear-gradient(180deg,rgba(7,7,11,.92) 0%,rgba(7,7,11,.6) 55%,rgba(7,7,11,.2) 100%)}}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,11,.62) 0%,rgba(7,7,11,.18) 55%,rgba(7,7,11,0) 100%),linear-gradient(180deg,rgba(7,7,11,.5) 0%,rgba(7,7,11,0) 22%,rgba(7,7,11,0) 80%,rgba(7,7,11,.9) 100%)}
+@media(max-width:700px){#hero::after{background:linear-gradient(180deg,rgba(7,7,11,.8) 0%,rgba(7,7,11,.4) 52%,rgba(7,7,11,.05) 100%)}}
 .orb{position:absolute;z-index:1;border-radius:50%;filter:blur(110px);opacity:.07;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
 .orb.a{width:300px;height:300px;background:var(--j);left:-100px;top:12%}
 .orb.b{width:260px;height:260px;background:var(--r);right:8%;top:6%;animation-delay:-5s;opacity:.05}
@@ -589,7 +595,7 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 
 /* ====== Touches de couleur : lueurs par section, titre émeraude, bande jaspe ====== */
-.gem{background:linear-gradient(100deg,#18d97b,#5fe6f5 46%,#18d97b 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gshift 6s ease-in-out infinite alternate}
+.gem{background:linear-gradient(90deg,transparent 33%,#5fe6f5 43%,#5fe6f5 57%,transparent 67%),linear-gradient(90deg,transparent 33%,#18d97b 43%,#18d97b 57%,transparent 67%),linear-gradient(90deg,transparent 33%,#ff4558 43%,#ff4558 57%,transparent 67%),linear-gradient(#e6e9f2,#e6e9f2);background-size:300% 100%,300% 100%,300% 100%,100% 100%;background-repeat:no-repeat;background-position:0% 0,0% 0,0% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sweep 9s linear infinite}
 #expertises{background:radial-gradient(60% 55% at 0% 0%,rgba(95,230,245,.10),transparent 70%)}
 #produits{background:radial-gradient(75% 60% at 50% 0%,rgba(24,217,123,.16),transparent 72%),radial-gradient(40% 40% at 100% 62%,rgba(24,217,123,.09),transparent 70%),radial-gradient(40% 40% at 0% 78%,rgba(24,217,123,.07),transparent 70%)}
 #produits .dm{box-shadow:0 50px 120px -50px rgba(192,88,60,.5),0 0 90px -24px rgba(24,217,123,.32),0 0 0 1px rgba(24,217,123,.18)}
@@ -1322,20 +1328,25 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 /* ====== Héros 3D : vague de points aux trois couleurs du logo ====== */
 (function(){
   const cv=$('gl');if(!window.THREE||!cv)return;
-  const small=innerWidth<700,N=small?26:44,S=small?.62:.52,LOOK=small?4.4:1.5;
+  const small=innerWidth<700,N=small?26:44,S=small?.62:.53,LOOK=small?4.4:1.5;
   let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true,powerPreference:small?'low-power':'default'});}catch(e){return;}
   R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(small?68:55,1,.1,100);
   cam.position.set(0,6.5,13);
   const pos=new Float32Array(N*N*3),col=new Float32Array(N*N*3);
-  const stones=['#5fe6f5','#ff3d52','#18d97b'].map(c=>new THREE.Color(c)),tmp=new THREE.Color();
+  const stones=['#6ff0ff','#ff5468','#2bff97'].map(c=>new THREE.Color(c)),tmp=new THREE.Color();
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){
     const k=(i*N+j)*3;pos[k]=(i-N/2)*S;pos[k+2]=(j-N/2)*S;
     const u=i/(N-1)*2,q=Math.min(1,Math.floor(u));tmp.copy(stones[q]).lerp(stones[q+1],u-q).toArray(col,k);
   }
+  const baseCol=col.slice();
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:small?.085:.075,vertexColors:true,transparent:true,opacity:small?.62:.9,blending:THREE.AdditiveBlending,depthWrite:false})));
+  /* Points nets : un disque plein au bord fin (pas de halo flou), lumineux grâce aux couleurs vives */
+  const tex=(function(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.28)');gr.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:(small?4.6:4)*R.getPixelRatio(),sizeAttenuation:false,map:tex,vertexColors:true,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false})));
   const m={x:0,y:0,wx:0,wz:2,own:false};
   addEventListener('pointermove',e=>{m.own=true;m.x=e.clientX/innerWidth*2-1;m.y=e.clientY/innerHeight*2-1;m.wx=m.x*9;m.wz=m.y*5+1;});
   function size(){const h=cv.parentElement;R.setSize(h.clientWidth,h.clientHeight,false);cam.aspect=h.clientWidth/h.clientHeight;cam.updateProjectionMatrix();}
@@ -1346,9 +1357,10 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
       t+=.012;
       for(let i=0;i<N;i++)for(let j=0;j<N;j++){
         const k=(i*N+j)*3,x=pos[k],z=pos[k+2],d=(x-m.wx)**2+(z-m.wz)**2;
-        pos[k+1]=Math.sin(x*.6+t)*.55+Math.cos(z*.55+t*.8)*.55+Math.exp(-d/5)*1.8;
+        const y=Math.sin(x*.6+t)*.55+Math.cos(z*.55+t*.8)*.55+Math.exp(-d/5)*1.8;pos[k+1]=y;
+        const b=Math.min(1,Math.max(.9,.98+y*.2));col[k]=baseCol[k]*b;col[k+1]=baseCol[k+1]*b;col[k+2]=baseCol[k+2]*b;
       }
-      g.attributes.position.needsUpdate=true;
+      g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;
       if(!m.own){m.x=Math.sin(t*.5)*.35;m.wx=Math.sin(t*.7)*7;m.wz=Math.cos(t*.5)*3+1;}
       cam.position.x+=(m.x*2.2-cam.position.x)*.04;cam.position.y+=(6.5-m.y*1.2-cam.position.y)*.04;cam.lookAt(0,LOOK,0);
       R.render(scene,cam);
