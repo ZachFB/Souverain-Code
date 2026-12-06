@@ -525,7 +525,7 @@ label{font-size:.85rem;color:var(--mut)}
 .ent a{text-decoration:underline;text-decoration-color:rgba(95,230,245,.6);text-underline-offset:4px;transition:color .2s}
 .ent a:hover{color:var(--j)}
 .ent .ct{padding-top:1.4rem;border-top:1px solid var(--line)}
-.egrid{display:grid;gap:3rem}
+.egrid{display:grid;gap:3rem;align-items:start}
 @media(min-width:1000px){.egrid{grid-template-columns:2fr 3fr}}
 .ulink{color:#fff;text-decoration:underline;text-decoration-color:var(--j);text-underline-offset:4px}
 .ulink:hover{color:var(--j)}
@@ -539,7 +539,7 @@ label{font-size:.85rem;color:var(--mut)}
 .rule{display:flex;align-items:center;justify-content:center;gap:1.2rem}
 .rule i{height:1px;width:96px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4))}
 .rule i:last-child{transform:scaleX(-1)}
-.rule svg{width:76px;height:14px}
+.rule svg{width:76px;height:14px;overflow:visible}
 .rule circle{animation:stone 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .rule circle:nth-child(2){animation-delay:.25s}.rule circle:nth-child(3){animation-delay:.5s}
 
@@ -587,6 +587,25 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
 @keyframes ldrpulse{0%,100%{opacity:.85}50%{opacity:1}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+
+/* ====== Touches de couleur : lueurs par section, titre émeraude, bande jaspe ====== */
+.gem{background:linear-gradient(100deg,#18d97b,#5fe6f5 46%,#18d97b 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gshift 6s ease-in-out infinite alternate}
+#expertises{background:radial-gradient(60% 55% at 0% 0%,rgba(95,230,245,.10),transparent 70%)}
+#produits{background:radial-gradient(75% 60% at 50% 0%,rgba(24,217,123,.16),transparent 72%),radial-gradient(40% 40% at 100% 62%,rgba(24,217,123,.09),transparent 70%),radial-gradient(40% 40% at 0% 78%,rgba(24,217,123,.07),transparent 70%)}
+#produits .dm{box-shadow:0 50px 120px -50px rgba(192,88,60,.5),0 0 90px -24px rgba(24,217,123,.32),0 0 0 1px rgba(24,217,123,.18)}
+#engagements{background:radial-gradient(55% 60% at 100% 0%,rgba(214,40,57,.12),transparent 70%)}
+#estimateur{background:radial-gradient(55% 45% at 0% 40%,rgba(95,230,245,.09),transparent 70%)}
+#contact{background:radial-gradient(55% 55% at 100% 0%,rgba(24,217,123,.10),transparent 70%)}
+.band-j{position:relative;overflow:hidden;color:#031a1e;background:linear-gradient(120deg,#46d3e6 0%,#5fe6f5 50%,#8cf0f8 100%)}
+.band-j::before{content:"";position:absolute;top:-40%;bottom:-40%;left:-30%;width:26%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:band 10s ease-in-out infinite;pointer-events:none}
+.band-j>.wrap{position:relative}
+.band-j .eyebrow{color:rgba(3,26,30,.7)}
+.band-j .stones i{background:#031a1e}
+.band-j h2{color:#031a1e}
+.band-j .lead{color:rgba(3,26,30,.8)}
+.band-j .ulink{color:#031a1e;text-decoration-color:#031a1e}
+.band-j .ulink:hover{color:#000}
+.band-j .card{background:#0a0d12;border-color:rgba(3,26,30,.5);box-shadow:0 30px 60px -34px rgba(3,26,30,.6)}
 </style>
 <script src="/doma/apk.js"></script>
 </head>
@@ -684,7 +703,7 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
   <div class="wrap bar-in">
     <a href="#hero" aria-label="Souverain Code, accueil"><svg class="logo logo-nav" viewBox="0 0 1008 116" role="img" aria-label="Souverain Code"><use href="#logo-wm" width="1008" height="116"/></svg></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#expertises">Expertises</a><a href="#produits">Doma</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#estimateur">Estimateur</a><a href="#contact">Contact</a>
+      <a href="#expertises">Expertises</a><a href="#produits">Produits</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#estimateur">Estimateur</a><a href="#contact">Contact</a>
     </nav>
     <div class="bar-r">
       <a href="#contact" class="btn solid sm">Démarrer un projet</a>
@@ -693,7 +712,7 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menu mobile">
-  <a href="#expertises">Expertises</a><a href="#produits">Doma</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#estimateur">Estimateur</a><a href="#entreprise">L'entreprise</a><a href="#contact">Contact</a>
+  <a href="#expertises">Expertises</a><a href="#produits">Produits</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#estimateur">Estimateur</a><a href="#entreprise">L'entreprise</a><a href="#contact">Contact</a>
 </nav>
 
 <main>
@@ -788,7 +807,7 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
 <section id="produits" class="sec" style="padding-top:24px" aria-labelledby="pr-title">
   <div class="wrap">
     <p class="rv eyebrow"><span class="stones" aria-hidden="true"><i></i><i></i><i></i></span>Nos produits</p>
-    <h2 id="pr-title" class="rv display" style="--d:.06s">Les applications que nous concevons <span class="gtxt">pour l'Afrique.</span></h2>
+    <h2 id="pr-title" class="rv display" style="--d:.06s">Les applications que nous concevons <span class="gem">pour l'Afrique.</span></h2>
     <p class="rv lead" style="--d:.1s">Au-delà du sur-mesure, Souverain Code développe ses propres produits, pensés pour les réalités des entrepreneurs et des familles d'Afrique de l'Ouest.</p>
 
     <div class="dm-wrap rv z" id="prod-doma">
@@ -1181,7 +1200,7 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
 </section>
 
 <!-- ============ L'ENTREPRISE ============ -->
-<section id="entreprise" class="sec" style="padding-top:24px">
+<section id="entreprise" class="sec band-j">
   <div class="wrap egrid">
     <div class="rv">
       <p class="eyebrow"><span class="stones" aria-hidden="true"><i></i><i></i><i></i></span>L'entreprise</p>
@@ -1227,7 +1246,7 @@ html.ldr #loader.out{opacity:0;pointer-events:none}
       <div>
         <h4>Navigation</h4>
         <nav aria-label="Pied de page">
-          <a href="#expertises">Expertises</a><a href="/doma">Doma</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#estimateur">Estimateur</a><a href="#entreprise">L'entreprise</a><a href="#contact">Contact</a>
+          <a href="#expertises">Expertises</a><a href="#produits">Produits</a><a href="#demos">Démos</a><a href="#methode">Méthode</a><a href="#estimateur">Estimateur</a><a href="#entreprise">L'entreprise</a><a href="#contact">Contact</a>
         </nav>
       </div>
       <div>
