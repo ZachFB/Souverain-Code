@@ -9,16 +9,17 @@
     <title>Doma — la gestion locative sans tracasserie | Souverain Code</title>
     <meta
       name="description"
-      content="Doma aide les propriétaires et agences d’Afrique de l’Ouest à suivre les loyers, relancer sur WhatsApp et encaisser par Mobile Money."
+      content="Doma aide les propriétaires et agences d’Afrique de l’Ouest à suivre les loyers, relancer sur WhatsApp et confirmer les paiements reçus."
     />
     <meta name="theme-color" content="#100B09" />
+    <script src="/doma/apk.js"></script>
     <meta
       property="og:title"
       content="Doma — la gestion locative sans tracasserie | Souverain Code"
     />
     <meta
       property="og:description"
-      content="Doma aide les propriétaires et agences d’Afrique de l’Ouest à suivre les loyers, relancer sur WhatsApp et encaisser par Mobile Money."
+      content="Doma aide les propriétaires et agences d’Afrique de l’Ouest à suivre les loyers, relancer sur WhatsApp et confirmer les paiements reçus."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/doma/logo.png" />
@@ -2162,6 +2163,17 @@
         background: #8a3722;
         object-fit: cover;
       }
+    
+      [hidden] { display: none !important; }
+      .dl .dlgrid { display: grid; gap: 28px; grid-template-columns: 1fr 1.2fr; align-items: start; margin-top: 8px; }
+      .dl .dlcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; box-shadow: var(--sh); }
+      .dl .dlmeta { margin: 14px 0 0; color: var(--mut); font-size: 14px; }
+      .dl .dlnote { margin: 14px 0 0; color: var(--mut); font-size: 13.5px; line-height: 1.55; }
+      .dl .dlsteps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+      .dl .dlsteps li { counter-increment: s; position: relative; padding: 4px 0 4px 54px; line-height: 1.55; color: var(--mut); }
+      .dl .dlsteps li b { color: var(--ink); }
+      .dl .dlsteps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font: 700 16px Fraunces, serif; background: var(--brand); color: #fff; }
+      @media (max-width: 760px) { .dl .dlgrid { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
@@ -2242,7 +2254,7 @@
           <a href="#fonctions">Fonctions</a
           ><a href="#etapes">Comment ça marche</a
           ><a href="#whatsapp">WhatsApp</a><a href="#tarifs">Tarifs</a
-          ><a href="#faq">Questions</a>
+          ><a href="#faq">Questions</a><a href="#telecharger" id="navdl" hidden>Télécharger</a>
         </nav>
         <div class="act">
           <button
@@ -2274,12 +2286,18 @@
               <h1>La gestion locative <em>sans tracasserie.</em></h1>
               <p class="sub">
                 Doma aide les propriétaires et les agences d’Afrique de l’Ouest
-                à suivre les loyers, relancer sur WhatsApp et encaisser par
-                Mobile Money, sans cahier ni fichier Excel.
+                à suivre les loyers, relancer sur WhatsApp et confirmer les paiements, sans cahier ni fichier Excel.
               </p>
               <div class="cta">
                 <a
                   class="btn"
+                  id="dlhero"
+                  href="#telecharger"
+                  hidden
+                  >Télécharger pour Android</a
+                ><a
+                  class="btn"
+                  id="waitbtn"
                   href="https://wa.me/2290140151348?text=Bonjour%2C%20pr%C3%A9venez-moi%20du%20lancement%20de%20Doma%20sur%20Android."
                   >Être prévenu du lancement</a
                 ><a class="btn ghost" href="#tarifs">Voir les tarifs</a>
@@ -2296,7 +2314,7 @@
                 ><span
                   ><svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12.5l4.5 4.5L19 7" /></svg
-                  >Mobile Money et WhatsApp</span
+                  >Relances sur WhatsApp</span
                 >
               </div>
             </div>
@@ -2431,14 +2449,15 @@
               </div>
             </div>
             <div class="bx s2 gold">
-              <h3>Lien et QR de paiement</h3>
+              <h3>Le locataire signale, vous confirmez</h3>
               <p>
-                Chaque locataire reçoit son lien et son QR code, choisit son
-                montant et paie en Mobile Money. Le paiement s’enregistre seul.
+                Chaque locataire a son lien et son QR code. Quand il a payé, il
+                le signale en quelques secondes. Vous touchez « Reçu » : le
+                paiement est enregistré. Doma ne touche jamais à l’argent.
               </p>
               <div class="vis qrbox">
                 <div class="qr" data-qr="7"></div>
-                <span>Scannez,<br />payez, c’est noté.</span>
+                <span>Scannez,<br />signalez, c’est noté.</span>
               </div>
             </div>
             <div class="bx s4 clay">
@@ -2457,40 +2476,33 @@
               </div>
             </div>
             <div class="bx s3 navy">
-              <h3>Votre solde, à votre rythme</h3>
+              <h3>Des quittances sans y penser</h3>
               <p>
-                Les loyers payés par lien s’ajoutent à votre solde. Vous voyez
-                le disponible, l’en cours, et vous retirez quand vous voulez.
+                Dès qu’un mois est soldé, le locataire reçoit sa quittance sur
+                WhatsApp, avec un code pour la vérifier. Vous n’avez rien à
+                envoyer.
               </p>
-              <div class="vis">
-                <div class="bal wd-bal">180 000 F</div>
-                <div class="wait">
-                  <span>En cours de traitement</span><b>45 000 F</b>
+              <div class="vis pillrow">
+                <div class="pr">
+                  <span class="av" style="background: #2e6b4c">MD</span>
+                  <div class="t"><b>Mme Dossou</b><span>Quittance envoyée ✓✓</span></div>
+                  <span class="tag g">Soldé</span>
                 </div>
-                <button class="mini-btn wd-btn" type="button">
-                  Retirer vers Mobile Money
-                </button>
-                <p class="wd-msg" aria-live="polite"></p>
-                <button class="wd-replay" type="button" hidden>
-                  Rejouer la démonstration
-                </button>
               </div>
             </div>
             <div class="bx s3">
-              <h3>Pour les agences</h3>
+              <h3>Pour les agences : l’import Excel</h3>
               <p>
-                La formule Pro permet d’inviter votre équipe, avec des droits
-                différents selon chacun, sans partager votre accès.
+                Avec la formule Pro, reprenez tous vos locataires d’un coup.
+                Doma lit votre fichier, crée les résidences et les locataires,
+                et vous montre un aperçu avant de valider.
               </p>
-              <div class="vis team">
-                <div class="avs">
-                  <i style="background: #a8462f">AB</i
-                  ><i style="background: #b8842e">CK</i
-                  ><i style="background: #2e6b4c">FD</i
-                  ><i style="background: #2e3860">+3</i>
+              <div class="vis pillrow">
+                <div class="pr">
+                  <span class="av" style="background: #2e3860">XL</span>
+                  <div class="t"><b>locataires.xlsx</b><span>48 locataires prêts</span></div>
+                  <span class="tag g">Importer</span>
                 </div>
-                <span class="tag a">Gestionnaire</span
-                ><span class="tag g">Lecture</span>
               </div>
             </div>
           </div>
@@ -2500,36 +2512,41 @@
       <section id="etapes" class="stepsec">
         <div class="wrap">
           <div class="head">
-            <h2>Du premier locataire au premier retrait.</h2>
+            <h2>Du premier locataire à la quittance.</h2>
           </div>
           <div class="two">
             <div id="steps">
               <article class="step on">
                 <span class="num" aria-hidden="true">1</span>
                 <h3>Vous ajoutez un locataire</h3>
-                <p>Son nom, son numéro WhatsApp, son logement et son loyer.</p>
+                <p>
+                  Son nom, son numéro WhatsApp, son logement et son loyer. Ou,
+                  avec la formule Pro, vous importez tout votre fichier Excel.
+                </p>
               </article>
               <article class="step">
                 <span class="num" aria-hidden="true">2</span>
                 <h3>Il reçoit un message d’accueil</h3>
                 <p>
-                  Doma lui présente son propriétaire et lui envoie son lien et
-                  son QR de paiement.
+                  Doma lui présente son propriétaire et lui envoie son lien
+                  personnel et son QR.
                 </p>
               </article>
               <article class="step">
                 <span class="num" aria-hidden="true">3</span>
                 <h3>Il paie, ou Doma le relance</h3>
                 <p>
-                  Le loyer arrive par Mobile Money. S’il tarde, un rappel part.
+                  Il paie son loyer comme d’habitude, puis le signale depuis son
+                  lien. S’il tarde, un rappel part.
                 </p>
               </article>
               <article class="step">
                 <span class="num" aria-hidden="true">4</span>
-                <h3>Vous retirez votre argent</h3>
+                <h3>Vous confirmez, la quittance part</h3>
                 <p>
-                  Le solde disponible part vers votre Mobile Money, après un
-                  code de confirmation.
+                  Vous touchez « Reçu » sur le paiement signalé. Le reste dû
+                  baisse et, si le mois est soldé, la quittance part sur
+                  WhatsApp.
                 </p>
               </article>
             </div>
@@ -2582,7 +2599,23 @@
                       <div class="wmsg">
                         Votre loyer : 45 000 FCFA
                         <div class="qr" data-qr="3"></div>
-                        <span class="bt">Payer mon loyer</span>
+                        <span class="bt">Ma page de loyer</span>
+                      </div>
+                    </div>
+                    <div class="scene pay">
+                      <span class="badge" style="background:#fbeedc;color:#c07a1f;margin-top:30px">À confirmer</span>
+                      <h3 class="ah" style="margin-top:12px">Paiement signalé</h3>
+                      <div class="amt">45 000 FCFA</div>
+                      <p class="as" style="margin: 0 auto 14px">
+                        Mme Dossou dit avoir payé en Mobile Money
+                      </p>
+                      <span class="send" style="display:block;text-align:center">Reçu</span>
+                      <span class="send" style="display:block;text-align:center;background:#fffcf5;color:#a8462f;border:1px solid #e7dcc7">Pas reçu</span>
+                      <div class="row">
+                        <div>
+                          <b>Vous gardez la main</b
+                          ><span>Rien n’est enregistré sans votre confirmation</span>
+                        </div>
                       </div>
                     </div>
                     <div class="scene pay">
@@ -2591,38 +2624,17 @@
                           <path d="M5 12.5l4.5 4.5L19 7" />
                         </svg>
                       </div>
-                      <h3 class="ah">Paiement reçu</h3>
-                      <div class="amt">45 000 FCFA</div>
+                      <h3 class="ah">Quittance envoyée</h3>
                       <p class="as" style="margin: 0 auto 10px">
-                        Mme Dossou a payé par Mobile Money avec son lien Doma
+                        Mme Dossou · loyer du mois soldé
                       </p>
                       <span class="badge">✓ À jour</span>
                       <div class="row">
                         <div>
-                          <b>Reçu envoyé sur WhatsApp</b
-                          ><span>Vous êtes prévenu, sans rien saisir</span>
+                          <b>Quittance sur WhatsApp</b
+                          ><span>Avec un code pour la vérifier</span>
                         </div>
                       </div>
-                    </div>
-                    <div class="scene">
-                      <h3 class="ah">Solde</h3>
-                      <p class="as">
-                        Démonstration · loyers payés par lien et QR
-                      </p>
-                      <div class="pbal">
-                        <small>Disponible</small>
-                        <div class="big wd-bal">180 000 F</div>
-                      </div>
-                      <div class="pwait">
-                        <span>En cours de traitement</span><b>45 000 F</b>
-                      </div>
-                      <button class="send wd-btn" type="button">
-                        Retirer vers Mobile Money
-                      </button>
-                      <p class="wd-msg" aria-live="polite"></p>
-                      <button class="wd-replay" type="button" hidden>
-                        Rejouer
-                      </button>
                     </div>
                     <div class="tabs">
                       <span class="cur">Aujourd’hui</span><span>Résidences</span
@@ -2651,15 +2663,14 @@
               <ul>
                 <li><b>Accueil</b> quand vous ajoutez un locataire</li>
                 <li><b>Rappels de loyer</b> et remerciements</li>
-                <li><b>Reçus</b> après chaque paiement en ligne</li>
+                <li><b>Quittances</b> quand un mois est soldé</li>
                 <li><b>Notes vocales</b> de relance</li>
                 <li><b>Codes de connexion</b> des propriétaires</li>
               </ul>
               <p class="note">
                 Pas de publicité, aucun message sans lien avec un loyer. Avant
                 d’ajouter un locataire, vous confirmez que son numéro vous a été
-                donné pour les échanges liés au loyer. Pour ne plus recevoir de
-                messages, un locataire peut écrire à
+                donné pour les échanges liés au loyer. Pour ne plus recevoir de messages, un locataire répond STOP, ou écrit à
                 <a href="mailto:hello@souveraincode.com"
                   >hello@souveraincode.com</a
                 >.
@@ -2679,16 +2690,43 @@
               <div class="bub">
                 Bonjour Awa, M. Adjovi (Résidence Les Palmiers) utilise Doma
                 pour suivre vos loyers. C’est par ce numéro que vous recevrez
-                vos rappels et vos reçus. Pensez à l’enregistrer.<span
+                vos rappels et vos quittances. Pensez à l’enregistrer.<span
                   class="bt"
-                  >Payer mon loyer</span
+                  >Ma page de loyer</span
                 >
               </div>
               <div class="bub">
-                <b>Reçu de paiement :</b> nous avons bien reçu 45 000 FCFA pour
-                votre loyer. Merci !
+                <b>Quittance de loyer :</b> votre loyer de 45 000 FCFA est soldé. Merci !
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+            <section id="telecharger" class="dl" hidden>
+        <div class="wrap">
+          <div class="head">
+            <h2>Installer Doma sur votre téléphone Android.</h2>
+            <p class="sub">
+              En attendant Google Play, installez Doma directement depuis cette
+              page. Cela prend deux minutes.
+            </p>
+          </div>
+          <div class="dlgrid">
+            <div class="dlcard">
+              <a class="btn" id="dlbtn" href="#">Télécharger Doma pour Android</a>
+              <p class="dlmeta" id="dlmeta"></p>
+              <p class="dlnote">
+                Android peut afficher un avertissement, parce que Doma n’est pas
+                encore sur Google Play. Le fichier vient directement de ce site.
+              </p>
+            </div>
+            <ol class="dlsteps">
+              <li><b>Téléchargez le fichier.</b> Touchez le bouton, puis attendez la fin du téléchargement.</li>
+              <li><b>Ouvrez-le.</b> Depuis les notifications ou le dossier « Téléchargements ».</li>
+              <li><b>Autorisez l’installation.</b> Si Android le demande, activez « Autoriser depuis cette source » (ou « Installer des applications inconnues ») pour votre navigateur, puis revenez en arrière.</li>
+              <li><b>Installez, puis ouvrez Doma.</b> Créez votre compte avec votre numéro WhatsApp : un code vous y est envoyé.</li>
+            </ol>
           </div>
         </div>
       </section>
@@ -2711,7 +2749,7 @@
                 <li>2 résidences</li>
                 <li>12 locataires</li>
                 <li>Relances WhatsApp</li>
-                <li>Lien et QR de paiement</li>
+                <li>Confirmation des paiements et quittances</li>
               </ul>
             </div>
             <div class="price">
@@ -2722,7 +2760,7 @@
                 <li>5 résidences</li>
                 <li>25 locataires</li>
                 <li>Relances WhatsApp</li>
-                <li>Lien et QR de paiement</li>
+                <li>Confirmation des paiements et quittances</li>
               </ul>
             </div>
             <div class="price pro">
@@ -2730,10 +2768,10 @@
               <div class="p">25 000 <small>FCFA / mois</small></div>
               <p>Pour les agences.</p>
               <ul>
-                <li>Résidences et locataires illimités</li>
-                <li>Compte multi-utilisateur</li>
+                <li>Résidences illimitées, jusqu’à 200 locataires</li>
+                <li>Import Excel de vos locataires</li>
                 <li>Relances WhatsApp</li>
-                <li>Lien et QR de paiement</li>
+                <li>Confirmation des paiements et quittances</li>
               </ul>
             </div>
           </div>
@@ -2758,10 +2796,7 @@
             </div>
           </div>
           <p class="pnote">
-            L’abonnement se paie par Mobile Money ou carte via FedaPay. Vous
-            pouvez payer jusqu’à 12 mois d’avance. Les frais éventuels sur les
-            loyers encaissés et les retraits sont affichés dans l’application
-            avant toute opération.
+            L’abonnement se paie par Mobile Money ou carte via FedaPay. Vous pouvez payer jusqu’à 12 mois d’avance. Doma ne prélève rien sur vos loyers : l’argent reste entre vous et vos locataires.
           </p>
         </div>
       </section>
@@ -2776,24 +2811,21 @@
                   Mes locataires doivent-ils installer une application ?
                 </summary>
                 <p>
-                  Non. Ils reçoivent un message WhatsApp et paient depuis le
-                  lien ou le QR code, dans leur navigateur.
+                  Non. Ils reçoivent un message WhatsApp et ouvrent leur page dans le navigateur, pour signaler un paiement ou voir ce qu’il leur reste à payer.
                 </p>
               </details>
               <details>
                 <summary>Et si un locataire paie en espèces ?</summary>
                 <p>
-                  Vous enregistrez le paiement vous-même, au clavier. Il compte
-                  comme les autres dans le calcul du reste dû.
+                  Rien ne change : il vous paie comme d’habitude. Il peut le signaler depuis son lien, ou vous enregistrez le paiement vous-même au clavier. Dans les deux cas, il compte dans le calcul du reste dû.
                 </p>
               </details>
               <details>
                 <summary>
-                  Doma voit-elle les codes Mobile Money de mes locataires ?
+                  Doma touche-t-elle à l’argent des loyers ?
                 </summary>
                 <p>
-                  Non. Le paiement se fait chez FedaPay. Doma ne voit ni ne
-                  conserve les codes secrets ni les numéros de carte.
+                  Non. Le locataire paie son propriétaire par le moyen qu’ils utilisent déjà : espèces, Mobile Money, banque. Doma n’encaisse rien, ne garde aucun solde et ne voit ni code secret ni numéro de carte.
                 </p>
               </details>
               <details>
@@ -2807,12 +2839,15 @@
               <details>
                 <summary>Qui voit les informations de mes locataires ?</summary>
                 <p>
-                  Vous seul, et les membres de votre équipe si vous avez la
-                  formule Pro. Tout est détaillé dans la
+                  Vous seul. Tout est détaillé dans la
                   <a href="/doma/confidentialite"
                     >politique de confidentialité</a
                   >.
                 </p>
+              </details>
+              <details id="faq-apk" hidden>
+                <summary>Comment installer Doma avant Google Play ?</summary>
+                <p>Téléchargez le fichier d’installation dans la section « Télécharger », ouvrez-le, puis autorisez l’installation depuis cette source quand Android vous le demande. Doma sera aussi disponible sur Google Play plus tard.</p>
               </details>
               <details>
                 <summary>Comment supprimer mon compte ?</summary>
@@ -3207,89 +3242,6 @@
           });
           if (best !== cs) show(best);
         }
-        var wB = all(".wd-btn"),
-          wBal = all(".wd-bal"),
-          wM = all(".wd-msg"),
-          wR = all(".wd-replay"),
-          ws = "idle",
-          wc = 180000;
-        function wAmt(to, anim) {
-          var from = wc,
-            t0 = null;
-          wc = to;
-          function set(v) {
-            wBal.forEach(function (e) {
-              e.textContent = fmt(v) + " F";
-            });
-          }
-          if (!anim || reduce) {
-            set(to);
-            return;
-          }
-          (function g(ts) {
-            if (!t0) t0 = ts;
-            var p = Math.min((ts - t0) / 1200, 1);
-            set(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
-            if (p < 1) requestAnimationFrame(g);
-          })(performance.now());
-        }
-        function wRender() {
-          wB.forEach(function (b) {
-            b.classList.remove("busy", "done");
-            b.disabled = false;
-            if (ws === "idle") b.textContent = "Retirer vers Mobile Money";
-            if (ws === "code") {
-              b.classList.add("busy");
-              b.disabled = true;
-              b.textContent = "Code envoyé sur WhatsApp…";
-            }
-            if (ws === "run") {
-              b.classList.add("busy");
-              b.disabled = true;
-              b.textContent = "Retrait en cours…";
-            }
-            if (ws === "done") {
-              b.classList.add("done");
-              b.disabled = true;
-              b.textContent = "✓ Retrait effectué";
-            }
-          });
-          wM.forEach(function (m) {
-            m.textContent =
-              ws === "done"
-                ? "Démonstration : 180 000 F envoyés vers votre Mobile Money."
-                : ws === "idle"
-                  ? "Démonstration · confirmation par code WhatsApp"
-                  : "Merci de patienter…";
-          });
-          wR.forEach(function (x) {
-            x.hidden = ws !== "done";
-          });
-        }
-        wRender();
-        wB.forEach(function (b) {
-          b.addEventListener("click", function () {
-            if (ws !== "idle") return;
-            ws = "code";
-            wRender();
-            setTimeout(function () {
-              ws = "run";
-              wRender();
-            }, 1200);
-            setTimeout(function () {
-              ws = "done";
-              wAmt(0, true);
-              wRender();
-            }, 2400);
-          });
-        });
-        wR.forEach(function (x) {
-          x.addEventListener("click", function () {
-            ws = "idle";
-            wAmt(180000, true);
-            wRender();
-          });
-        });
         var chat = $("chat");
         if ("IntersectionObserver" in window) {
           var i3 = new IntersectionObserver(
@@ -3367,6 +3319,24 @@
         fit();
         cap(0);
         sp();
+      })();
+    </script>
+      <script>
+      (function () {
+        /* Le téléchargement s’active tout seul quand /doma/apk.js contient une adresse. */
+        var A = window.DOMA_APK || {};
+        if (!A.url) return;
+        var $ = function (i) { return document.getElementById(i); };
+        $("telecharger").hidden = false;
+        $("navdl").hidden = false;
+        $("dlhero").hidden = false;
+        $("waitbtn").hidden = true;
+        $("faq-apk").hidden = false;
+        var b = $("dlbtn");
+        b.href = A.url;
+        $("dlmeta").textContent = [A.version && "Version " + A.version, A.size].filter(Boolean).join(" · ");
+        var n = document.querySelector(".note-app");
+        if (n) n.textContent = "Application mobile, disponible sur Android";
       })();
     </script>
   </body>
