@@ -1826,6 +1826,8 @@ $('f').addEventListener('submit',async e=>{
     }),{rootMargin:'-45% 0px -50% 0px'});
     /* « Doma » reste actif sur toute la section produit ; les sections sans lien gardent le dernier actif */
     Object.keys(map).forEach(id=>{const el=$(id);if(el)so.observe(el);});
+    /* le héros n'a pas de lien : quand il est à l'écran, plus aucun lien n'est actif */
+    const hero=$('hero');if(hero)so.observe(hero);
   }
 })();
 
@@ -1876,6 +1878,21 @@ $('f').addEventListener('submit',async e=>{
     location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Pack de fin d’année')+'&body='+encodeURIComponent(msg()+"\nMon e-mail : "+m);
   };
   paint();
+})();
+</script>
+<script>
+/* Arrivée directe sur /#offre : saut instantané, recalé quand les polices et la mise en page ont fini de charger */
+(function(){
+  if(location.hash!=='#offre')return;
+  var el=document.getElementById('offre'),r=document.documentElement,t;
+  if(!el)return;
+  r.style.scrollBehavior='auto';
+  function jump(){el.scrollIntoView()}
+  function stop(){clearInterval(t);r.style.scrollBehavior=''}
+  jump();addEventListener('load',jump);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(jump);
+  t=setInterval(jump,200);setTimeout(stop,1800);
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,stop,{once:true,passive:true})});
 })();
 </script>
 </body>
