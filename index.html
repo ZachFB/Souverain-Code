@@ -663,7 +663,13 @@ h2.display{font-size:clamp(2.05rem,4.7vw,3.75rem);line-height:1.04;letter-spacin
 /* ====== Offre : Pack de fin d’année ====== */
 #ofDoc{margin-top:14px;background:#fff;color:#111;border-radius:12px;padding:16px;font-size:.82rem;line-height:1.5;max-height:420px;overflow:auto;white-space:pre-wrap;border-top:10px solid #18d97b}
 #ofSign{margin-top:14px}
-.of-arrow{display:block;width:100%;max-width:220px;margin:0 auto;color:#18d97b;animation:ofBlink .8s ease-in-out infinite}
+.of-arrow{display:block;width:100%;max-width:210px;margin:8px auto;overflow:visible;color:#18d97b}
+.of-arrow path{opacity:.18;animation:ofRun 1.1s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(24,217,123,.7))}
+.of-arrow path:nth-child(2){animation-delay:.18s}
+.of-arrow path:nth-child(3){animation-delay:.36s}
+@keyframes ofRun{35%{opacity:1}}
+@media(max-width:959px){.of-arrow{max-width:140px;margin:30px auto;transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.of-arrow path{animation:none;opacity:1}}
 .of-read{font-size:1.25rem;font-weight:700;margin:6px 0 12px}
 @keyframes ofBlink{50%{opacity:.2;transform:translateX(10px)}}
 @keyframes ofDown{50%{opacity:.15;transform:rotate(90deg) translateX(12px)}}
@@ -962,10 +968,10 @@ p,li,blockquote{text-wrap:pretty}
         </div>
         <div class="of-step" id="ofS2" hidden>
           <div class="of-k"><span class="of-dots"><i class="on"></i><i class="on"></i></span>C’est prêt</div>
-          <h3 class="of-q">À quel nom ?</h3>
+          <h3 class="of-q">Mon nom</h3>
           <input class="of-in" id="ofName" type="text" maxlength="60" autocomplete="name" placeholder="Votre nom et prénom" aria-label="Votre nom et prénom">
           <div id="ofSign" hidden>
-            <svg class="of-arrow" viewBox="0 0 120 80" aria-hidden="true"><path d="M4 26h62V4l50 36-50 36V54H4z" fill="currentColor"/></svg>
+            <svg class="of-arrow" viewBox="0 0 150 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12l30 28-30 28"/><path d="M60 12l30 28-30 28"/><path d="M106 12l30 28-30 28"/></svg>
             <p class="of-read">Lisez ce contrat et engagez-vous s’il vous correspond.</p>
             <button type="button" class="btn solid of-big" id="ofSend">Lu et approuvé</button>
             <p class="of-note">Le contrat se télécharge, puis WhatsApp s’ouvre. Joignez-y le contrat téléchargé. Appuyez sur Envoyer pour transmettre votre commande.</p>
@@ -1915,16 +1921,15 @@ $('f').addEventListener('submit',async e=>{
   var st={d:'',n:'',c:'',ok:false,ref:'',date:''},cur=0,steps=[0,1,2].map(function(i){return document.getElementById('ofS'+i)});
   var $=function(i){return document.getElementById(i)};
   function msg(){
-    var l=["Bonjour, le Pack de fin d’année m’intéresse (70 000 F)."];
-    if(st.d)l.push("Domaine : "+st.d);
-    if(st.n)l.push("Besoin : "+st.n);
-    if(st.ok)l.push("Nom : "+st.c,"Contrat n° "+st.ref+" du "+st.date,"✅ *LU ET APPROUVÉ* : j’accepte le contrat.","J’envoie l’acompte de 30 000 F au +229 01 46 25 66 99 (Kouassi Zacharie SEBO). Solde de 40 000 F à la mise en ligne.");
-    else l.push("Merci de me recontacter.");
+    var l=[st.c?"Bonjour, je m’appelle "+st.c+".":"Bonjour, je m’appelle …",
+      "Je voudrais commander le Pack de fin d’année (70 000 F).",
+      "Domaine : "+(st.d||"…"),"Besoin : "+(st.n||"…")];
+    if(st.ok)l.push("Contrat n° "+st.ref+" du "+st.date,"✅ *LU ET APPROUVÉ* : j’accepte le contrat.","J’envoie l’acompte de 30 000 F au +229 01 46 25 66 99 (Kouassi Zacharie SEBO). Solde de 40 000 F à la mise en ligne.");
     return l.join("\n");
   }
   function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function paint(){
-    $('ofBub').innerHTML='Bonjour, le <b>Pack de fin d’année</b> m’intéresse (70&nbsp;000&nbsp;F).<br>Domaine : '+(st.d?'<b>'+esc(st.d)+'</b>':'<span class="p">…</span>')+'<br>Besoin : '+(st.n?'<b>'+esc(st.n)+'</b>':'<span class="p">…</span>')+'<br>Merci de me recontacter.';
+    $('ofBub').innerHTML=esc(msg()).replace(/\*/g,'').replace(/\n/g,'<br>');
   }
   function go(n){
     var a=steps[cur],b=steps[n];a.classList.add('out');
