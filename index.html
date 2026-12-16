@@ -661,6 +661,14 @@ h2.display{font-size:clamp(2.05rem,4.7vw,3.75rem);line-height:1.04;letter-spacin
 @media(max-width:700px){h2.display{font-size:clamp(1.85rem,8.4vw,2.4rem)}}
 .plan{display:grid;gap:.1rem;margin-top:.8rem}.plan .ph{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9rem;color:#c3c8d8}.plan .ph:last-child{border:0}.plan .ph .mono{color:var(--acc,var(--j));font-size:.82rem;white-space:nowrap}
 /* ====== Offre : Pack de fin d’année ====== */
+#ofDoc{margin-top:14px;background:#fff;color:#111;border-radius:12px;padding:16px;font-size:.82rem;line-height:1.5;max-height:420px;overflow:auto;white-space:pre-wrap;border-top:10px solid #18d97b}
+#ofSign{margin-top:14px}
+.of-arrow{display:block;width:100%;max-width:220px;margin:0 auto;color:#18d97b;animation:ofBlink .8s ease-in-out infinite}
+.of-read{font-size:1.25rem;font-weight:700;margin:6px 0 12px}
+@keyframes ofBlink{50%{opacity:.2;transform:translateX(10px)}}
+@keyframes ofDown{50%{opacity:.15;transform:rotate(90deg) translateX(12px)}}
+@media(max-width:959px){.of-arrow{max-width:130px;margin:22px auto;transform:rotate(90deg);animation-name:ofDown}}
+@media(prefers-reduced-motion:reduce){.of-arrow{animation:none}}
 #offre{position:relative;overflow:hidden;padding:96px 0 88px;border-top:1px solid var(--line)}
 #offre::before{content:"";position:absolute;right:-14%;top:-18%;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(24,217,123,.15),transparent);pointer-events:none}
 .of-step{animation:ofIn .55s both}
@@ -922,6 +930,7 @@ p,li,blockquote{text-wrap:pretty}
           <p class="of-old">Normalement <s>150&nbsp;000&nbsp;F</s></p>
           <p class="of-amt">70&nbsp;000&nbsp;F</p>
           <p class="of-save">Soit <b>80&nbsp;000&nbsp;F de moins</b> sur 150&nbsp;000&nbsp;F</p>
+          <p class="of-save">En deux fois : <b>30&nbsp;000&nbsp;F puis 40&nbsp;000&nbsp;F</b>. Pas de mensualité. Hébergement, domaine et e-mail inclus 1&nbsp;an.</p>
         </div>
         <ul class="of-inc"><li>Hébergement</li><li>Nom de domaine</li><li>E-mail professionnel</li></ul>
       </div>
@@ -946,23 +955,29 @@ p,li,blockquote{text-wrap:pretty}
           <div class="of-k"><span class="of-dots"><i class="on"></i><i class="on"></i></span>Étape 2 sur 2</div>
           <h3 class="of-q">J’ai besoin de quoi ?</h3>
           <div class="of-opts col">
-            <button type="button" class="of-opt" data-n="Un site menu, commande envoyée clairement sur WhatsApp"><b>Un site menu</b><small>La commande arrive claire, directement sur WhatsApp</small></button>
-            <button type="button" class="of-opt" data-n="Un site menu avec devis clair"><b>Un site menu avec devis</b><small>Le client choisit, vous recevez un devis clair</small></button>
+            <button type="button" class="of-opt" data-n="Un site menu, commande envoyée clairement sur WhatsApp avec la position Google Maps du client"><b>Un site menu</b><small>La commande arrive claire sur WhatsApp, avec la position Google Maps du client s’il l’autorise</small></button>
+            <button type="button" class="of-opt" data-n="Un site vitrine avec commande claire du service"><b>Un site vitrine avec commande</b><small>Votre client demande un service, vous recevez tout clairement</small></button>
             <button type="button" class="of-opt" data-n="Un site vitrine simple avec formulaire de contact"><b>Un site vitrine simple</b><small>Avec un formulaire de contact</small></button>
           </div>
         </div>
         <div class="of-step" id="ofS2" hidden>
           <div class="of-k"><span class="of-dots"><i class="on"></i><i class="on"></i></span>C’est prêt</div>
-          <h3 class="of-q">Il ne reste qu’à envoyer.</h3>
-          <div class="of-row" style="margin-top:0"><button type="button" class="btn solid spin of-big" id="ofSend">Envoyer sur WhatsApp</button></div>
-          <p class="of-note" id="ofNote" hidden>Votre demande s’ouvre dans WhatsApp : appuyez sur Envoyer là-bas pour la valider.</p>
-          <button type="button" class="of-link" id="ofMailBtn2">Envoyer par e-mail à la place</button>
+          <h3 class="of-q">À quel nom ?</h3>
+          <input class="of-in" id="ofName" type="text" maxlength="60" autocomplete="name" placeholder="Votre nom et prénom" aria-label="Votre nom et prénom">
+          <div id="ofSign" hidden>
+            <svg class="of-arrow" viewBox="0 0 120 80" aria-hidden="true"><path d="M4 26h62V4l50 36-50 36V54H4z" fill="currentColor"/></svg>
+            <p class="of-read">Lisez ce contrat et engagez-vous s’il vous correspond.</p>
+            <button type="button" class="btn solid of-big" id="ofSend">Lu et approuvé</button>
+            <p class="of-note">Le contrat se télécharge, puis WhatsApp s’ouvre. Joignez-y le contrat téléchargé. Appuyez sur Envoyer pour transmettre votre commande.</p>
+            <p class="of-note" id="ofNote" hidden><a id="ofAgain" target="_blank" rel="noopener">WhatsApp ne s’est pas ouvert ? Touchez ici.</a></p>
+          </div>
           <button type="button" class="of-link" id="ofReset" style="margin-left:1rem">Modifier mes choix</button>
         </div>
       </div>
       <div class="of-recap">
         <div class="eyebrow">Votre message</div>
         <div class="of-bub" id="ofBub"></div>
+        <div id="ofDoc" hidden></div>
       </div>
     </div>
     <div class="of-foot">
@@ -1892,17 +1907,19 @@ $('f').addEventListener('submit',async e=>{
   const nt=$('dm-note');if(nt)nt.textContent='Téléchargez Doma pour Android depuis la page du produit. Le déploiement sur le Google Play Store viendra plus tard.';
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
   var root=document.getElementById('offre');if(!root)return;
   var WA="https://wa.me/2290140151348",MAIL="hello@souveraincode.com";
-  var st={d:'',n:''},cur=0,steps=[0,1,2].map(function(i){return document.getElementById('ofS'+i)});
+  var st={d:'',n:'',c:'',ok:false,ref:'',date:''},cur=0,steps=[0,1,2].map(function(i){return document.getElementById('ofS'+i)});
   var $=function(i){return document.getElementById(i)};
   function msg(){
     var l=["Bonjour, le Pack de fin d’année m’intéresse (70 000 F)."];
     if(st.d)l.push("Domaine : "+st.d);
     if(st.n)l.push("Besoin : "+st.n);
-    l.push("Merci de me recontacter.");
+    if(st.ok)l.push("Nom : "+st.c,"Contrat n° "+st.ref+" du "+st.date,"✅ *LU ET APPROUVÉ* : j’accepte le contrat.","J’envoie l’acompte de 30 000 F au +229 01 46 25 66 99 (Kouassi Zacharie SEBO). Solde de 40 000 F à la mise en ligne.");
+    else l.push("Merci de me recontacter.");
     return l.join("\n");
   }
   function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1913,6 +1930,48 @@ $('f').addEventListener('submit',async e=>{
     var a=steps[cur],b=steps[n];a.classList.add('out');
     setTimeout(function(){a.hidden=true;a.classList.remove('out');b.hidden=false;cur=n;paint();if(innerWidth<960){var r=b.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight)b.scrollIntoView({behavior:'smooth',block:'center'})}},380);
   }
+  var SIGN='signature.png',sig=new Image();sig.src=SIGN;
+  function terms(){return[
+    ['Parties','Prestataire : Souverain Code, représenté par Kouassi Zacharie SEBO (WhatsApp +229 01 40 15 13 48).\nClient : '+st.c+'.'],
+    ['Objet',st.n+'. Domaine : '+st.d+'.'],
+    ['Inclus pendant 1 an','Hébergement géré par Souverain Code, nom de domaine enregistré au nom du client, e-mail professionnel. Le renouvellement après 1 an fait l’objet d’un accord séparé.'],
+    ['Prix','70 000 F CFA : 30 000 F d’acompte à la commande, puis 40 000 F dès que le site est en ligne.'],
+    ['Paiement','Les 30 000 F sont à envoyer au +229 01 46 25 66 99, au nom de Kouassi Zacharie SEBO. Le contrat ne prend effet qu’à la réception de cet acompte.'],
+    ['Délai et remboursement','Le site est mis en ligne au plus tard 48 heures après réception de l’acompte, du logo, des photos et des informations nécessaires. Si le site n’est pas en ligne dans ce délai, Souverain Code s’engage à retourner au client son acompte de 30 000 F.'],
+    ['Remise des accès','Après paiement du solde, le client reçoit ses accès à l’e-mail professionnel et au nom de domaine.']]}
+  function doc(){return 'CONTRAT DE SERVICE n° '+st.ref+'\nDate : '+st.date+'\n\n'+terms().map(function(t){return t[0].toUpperCase()+'\n'+t[1]}).join('\n\n')}
+  function pdf(){
+    var d=new window.jspdf.jsPDF(),y=50;
+    function font(z,b,c){d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.setTextColor(c||17)}
+    d.setFillColor(11,11,11);d.rect(0,0,210,36,'F');d.setFillColor(24,217,123);d.rect(0,36,210,2,'F');
+    font(20,1,255);d.text('Souverain Code',18,17);font(12,0,255);d.text('Contrat de service',18,27);
+    font(10,0,255);d.text('N° '+st.ref,192,17,{align:'right'});d.text(st.date,192,27,{align:'right'});
+    terms().forEach(function(t,i){
+      font(10.5);var l=d.splitTextToSize(t[1],174),h=l.length*5+11;
+      if(y+h>280){d.addPage();y=20}
+      font(11,1);d.text((i+1)+'. '+t[0],18,y);font(10.5,0,60);d.text(l,18,y+6);y+=h;
+    });
+    if(y>225){d.addPage();y=20}
+    d.setDrawColor(190);d.roundedRect(18,y,84,48,3,3);d.roundedRect(108,y,84,48,3,3);
+    font(10,1);d.text('Le prestataire',23,y+8);d.text('Le client',113,y+8);
+    font(10);d.text(['Souverain Code','Kouassi Zacharie SEBO'],23,y+15);d.text(d.splitTextToSize(st.c,74),113,y+15);
+    font(15,1,'#0a8f50');d.text('Lu et approuvé',113,y+32);font(9,0,90);d.text('Validé en ligne le '+st.date,113,y+40);
+    if(sig.complete&&sig.naturalWidth){var w=Math.min(60,21*sig.naturalWidth/sig.naturalHeight);d.addImage(sig,'PNG',23,y+24,w,w*sig.naturalHeight/sig.naturalWidth)}
+    d.save('Contrat-'+st.ref+'.pdf');
+  }
+  function named(){
+    var v=$('ofName').value.trim();st.c=v;st.ok=false;$('ofNote').hidden=true;
+    var show=v.length>2;$('ofSign').hidden=$('ofDoc').hidden=!show;
+    if(show){var n=new Date();st.date=n.toLocaleDateString('fr-FR');if(!st.ref)st.ref='SC-'+n.getTime().toString(36).toUpperCase();$('ofDoc').textContent=doc()}
+    paint();
+  }
+  function approve(){
+    if(!window.jspdf){alert('Le contrat n’a pas pu être préparé. Vérifiez votre connexion puis rechargez la page.');return}
+    st.ok=true;pdf();var u=WA+'?text='+encodeURIComponent(msg());
+    $('ofAgain').href=u;$('ofNote').hidden=false;$('ofSend').disabled=true;$('ofSend').textContent='Contrat téléchargé…';
+    setTimeout(function(){$('ofSend').disabled=false;$('ofSend').textContent='Lu et approuvé';if(st.ok)location.href=u},2000);
+  }
+  $('ofName').oninput=named;
   function sendWa(){window.open(WA+'?text='+encodeURIComponent(msg()),'_blank','noopener');$('ofNote').hidden=false}
   function toggleMail(){var f=$('ofMail');f.hidden=!f.hidden;if(!f.hidden){f.scrollIntoView({behavior:'smooth',block:'center'});$('ofMailIn').focus()}}
   Array.prototype.forEach.call(root.querySelectorAll('[data-d]'),function(b){b.onclick=function(){st.d=b.dataset.d;go(1)}});
@@ -1921,9 +1980,9 @@ $('f').addEventListener('submit',async e=>{
   function okOther(){var v=$('ofOtherIn').value.trim();if(!v){$('ofOtherIn').focus();return}st.d=v;go(1)}
   $('ofOtherOk').onclick=okOther;
   $('ofOtherIn').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();okOther()}};
-  $('ofSend').onclick=sendWa;$('ofWa').onclick=sendWa;
-  $('ofMailBtn').onclick=toggleMail;$('ofMailBtn2').onclick=toggleMail;
-  $('ofReset').onclick=function(){st={d:'',n:''};$('ofNote').hidden=true;$('ofOtherForm').hidden=true;$('ofOtherIn').value='';go(0)};
+  $('ofSend').onclick=approve;$('ofWa').onclick=sendWa;
+  $('ofMailBtn').onclick=toggleMail;
+  $('ofReset').onclick=function(){st={d:'',n:'',c:'',ok:false,ref:'',date:''};$('ofName').value='';$('ofSign').hidden=$('ofDoc').hidden=true;$('ofNote').hidden=true;$('ofOtherForm').hidden=true;$('ofOtherIn').value='';go(0)};
   $('ofMail').onsubmit=function(e){
     e.preventDefault();var m=$('ofMailIn').value.trim();if(!m)return;
     location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Pack de fin d’année')+'&body='+encodeURIComponent(msg()+"\nMon e-mail : "+m);
