@@ -758,6 +758,104 @@ p,li,blockquote{text-wrap:pretty}
 @media(max-width:639px){.of-tagw{--k:.5;right:14px}.of-old{max-width:9.5rem}.of-amt{margin-top:1.7rem}}
 /* Titre « Produits » : « pour l'Afrique. » reste groupé, passe à la ligne d'un bloc, et le dégradé ne coupe plus ni le « q » ni le point final */
 #pr-title .gem{display:inline-block;white-space:nowrap;padding:0 .12em .22em 0;margin:0 -.12em -.22em 0}
+
+/* ======================================================================
+   DURCISSEMENT RESPONSIVE : mobiles très étroits (Galaxy Fold), tous les Pixel/iPhone,
+   tablettes (portrait et paysage), portables, grands écrans et ultra-larges.
+   ====================================================================== */
+html{overflow-x:clip;max-width:100%}
+body{overflow-x:clip;max-width:100%;min-width:0}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+/* Un enfant de grille/flex ne doit jamais élargir la page à cause de son contenu */
+:where(.grid3,.grid4,.steps,.dgrid,.egrid,.cgrid,.fs,.fr,.ent,.of-grid,.hero-grid,.dm-grid,.dm-feats,.foot-in,.est,.bar-in,.mailbox)>*{min-width:0}
+:where(h1,h2,h3,h4,p,li,a,label,td,th){overflow-wrap:break-word}
+img,video,iframe,canvas,svg{max-width:100%}
+table{max-width:100%}
+input,select,textarea{max-width:100%;min-width:0}
+/* Évite le zoom automatique d'iOS sur les champs de formulaire */
+@media(max-width:899px){input,select,textarea{font-size:max(16px,1em)}}
+
+/* Les apparitions latérales élargissaient la zone de défilement sur mobile : on les rend verticales */
+@media(max-width:1023px){.js .rv.l,.js .rv.rr{transform:translateY(26px)}.js .rv.in{transform:none}}
+
+/* En-tête : sur tablette (900 à 1099 px) le menu complet et le bouton ne tenaient pas, on garde le menu burger */
+@media(min-width:900px) and (max-width:1099px){
+  .nav{display:none}
+  .burger{display:grid}
+  .mnav{display:grid}
+}
+@media(min-width:1100px) and (max-width:1279px){.nav{gap:.2rem;font-size:.86rem}.nav a{padding:.5rem .7rem}}
+
+/* Bouton WhatsApp flottant : plus compact sur mobile, respecte la barre d'accueil des téléphones */
+@media(max-width:639px){
+  .wa-fab{width:54px;height:54px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .wa-fab svg{width:28px;height:28px}
+}
+@media(hover:none){.wa-tip{display:none}}
+
+/* Étiquette « −53 % » : reste entièrement dans la carte, même sur petit écran */
+@media(max-width:639px){
+  .of-tagw{right:10px}
+  .of-tag{padding:24px .45rem 12px}
+  .of-tag b{font-size:1.25rem}
+  .of-tag em{font-size:.66rem;margin-top:.4rem}
+  .of-tag span{font-size:.58rem}
+  .of-old{max-width:8rem}
+}
+@media(max-width:379px){
+  .of-tagw{right:6px}
+  .of-tag b{font-size:1.05rem}
+  .of-tag em{font-size:.58rem}
+  .of-tag span{font-size:.5rem;letter-spacing:.1em}
+  .of-old{max-width:6.5rem}
+}
+
+/* Mobiles étroits (≤ 359 px : Galaxy Fold, anciens iPhone SE, petits Android) */
+@media(max-width:359px){
+  .wrap{padding:0 14px}
+  .card{padding:1.35rem 1.1rem}
+  .mnav{padding-left:14px;padding-right:14px}
+  .btn{padding:.8rem 1.1rem;font-size:.9rem}
+  .btn,.wa{white-space:normal;text-align:center}
+  .wa{padding:.8rem 1.1rem;font-size:.9rem}
+  .hero-in h1{font-size:clamp(1.8rem,9.4vw,2.2rem)}
+  h2.display{font-size:clamp(1.55rem,8vw,1.85rem)}
+  .of-stage{padding:1.6rem 1.1rem}
+  .of-q{font-size:clamp(2.1rem,11vw,2.6rem)}
+  .bar-r .btn.sm{white-space:nowrap}
+  .mailbox{flex-wrap:wrap}
+}
+
+/* Mobile en paysage (écran bas) : le héros n'a pas besoin de remplir la hauteur */
+@media(max-height:520px) and (orientation:landscape){
+  #hero{min-height:auto;padding:92px 0 56px}
+  .sec{padding:56px 0}
+}
+
+/* E-mail : coupe proprement sans casser le bouton « Copier » */
+.mailtxt{overflow-wrap:anywhere;word-break:normal;font-size:clamp(.78rem,3.6vw,.9rem)}
+@media(min-width:640px){.mailtxt{font-size:.9rem}}
+
+/* Grands écrans : le contenu s'agrandit au lieu de rester une colonne étroite perdue au centre */
+@media(min-width:1600px){
+  .wrap{max-width:1360px;padding:0 32px}
+  html{font-size:17px}
+}
+@media(min-width:2200px){
+  .wrap{max-width:1600px}
+  html{font-size:19px}
+}
+@media(min-width:3000px){
+  .wrap{max-width:1900px}
+  html{font-size:22px}
+}
+
+/* Titre de l'offre et étiquette : jamais de mot coupé sur les plus petits écrans */
+@media(max-width:359px){
+  h2#of-title{font-size:clamp(1.25rem,7vw,1.6rem);overflow-wrap:normal;word-break:normal;hyphens:manual}
+  h2#of-title .gem,h2#of-title em{white-space:normal}
+}
+@media(max-width:379px){.of-tagw{right:16px}}
 </style>
 <script src="/doma/apk.js"></script>
 </head>
