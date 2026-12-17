@@ -856,6 +856,37 @@ input,select,textarea{max-width:100%;min-width:0}
   h2#of-title .gem,h2#of-title em{white-space:normal}
 }
 @media(max-width:379px){.of-tagw{right:16px}}
+
+/* ======================================================================
+   TITRE DU HÉROS : « souverain » : même police que le titre, sans italique + dernier mot qui tourne
+   (sortie vers le bas, arrivée par le haut, comme un tambour), aux couleurs
+   des trois pierres : jaspe, sardoine, émeraude.
+   ====================================================================== */
+.hero-in h1 .sv{font-style:normal;white-space:nowrap}
+.rot{display:inline-grid;vertical-align:baseline;white-space:nowrap;perspective:620px;perspective-origin:50% 50%}
+.rot .rw{grid-area:1/1;--c:var(--g);color:var(--c);text-shadow:0 0 .55em color-mix(in srgb,var(--c) 42%,transparent);transform-origin:50% 55%;will-change:transform,opacity,filter;backface-visibility:hidden}
+.rot .rw:nth-child(2){--c:var(--j)}
+.rot .rw:nth-child(3){--c:var(--rt)}
+.rot .pt{color:var(--ink);text-shadow:none}
+/* Sans animation (ou sans JavaScript) : on n'affiche que le premier mot, fixe */
+.rot .rw:not(:first-child){display:none}
+.rot .rw{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .js .rot.on .rw:not(:first-child){display:inline}
+  .js .rot.on .rw{
+    opacity:0;
+    animation:rotW 8.4s linear infinite both;
+    animation-delay:calc(var(--i,0)*2.8s - .84s);
+  }
+}
+@keyframes rotW{
+  0%{opacity:0;transform:translateY(-76%) rotateX(80deg) scale(.94);filter:blur(6px);animation-timing-function:cubic-bezier(.16,.84,.24,1)}
+  8%{opacity:1;transform:none;filter:blur(0)}
+  33.33%{opacity:1;transform:none;filter:blur(0);animation-timing-function:cubic-bezier(.62,0,.95,.5)}
+  36.2%{opacity:0;filter:blur(5px)}
+  39%,100%{opacity:0;transform:translateY(76%) rotateX(-80deg) scale(.94);filter:blur(6px)}
+}
+}
 </style>
 <script src="/doma/apk.js"></script>
 </head>
@@ -972,7 +1003,7 @@ input,select,textarea{max-width:100%;min-width:0}
   <i class="orb a" aria-hidden="true"></i><i class="orb b" aria-hidden="true"></i><i class="orb c" aria-hidden="true"></i>
   <div class="wrap hero-in">
     <p class="eyebrow"><i class="live"></i>Développement logiciel sécurisé</p>
-    <h1 class="display">Le numérique souverain commence par un code <span class="gtxt">que vous maîtrisez.</span></h1>
+    <h1 class="display">Le numérique <em class="sv">souverain</em> commence par un code que vous <span class="rot" id="rot"><span class="rw">maîtrisez<span class="pt">.</span></span></span></h1>
     <div class="hero-grid">
       <div>
         <p class="sub">Nous concevons des sites, des applications web, mobiles et desktop d'exception, et nous les sécurisons de bout en bout : paiements, formulaires, bases de données. Nous auditons aussi les smart contracts. Du code rapide, propre et entièrement à vous.</p>
@@ -2141,6 +2172,23 @@ $('f').addEventListener('submit',async e=>{
     var v=x.nodeValue,m=v.match(/(\S+) (\S+)\s*$/);
     if(m&&m[1].length+m[2].length<=22)x.nodeValue=v.replace(/(\S+) (\S+)(\s*)$/,'$1'+NB+'$2$3');
   });
+})();
+</script>
+
+<script>
+/* Titre du héros : mots qui tournent. Les mots ajoutés sont masqués aux lecteurs d'écran ;
+   le texte réel du titre reste « …que vous maîtrisez. » */
+(function(){
+  var r=document.getElementById('rot');if(!r)return;
+  var first=r.firstElementChild;if(first)first.style.setProperty('--i',0);
+  ['possédez','vérifiez'].forEach(function(w,k){
+    var s=document.createElement('span');s.className='rw';s.setAttribute('aria-hidden','true');
+    s.style.setProperty('--i',k+1);
+    s.appendChild(document.createTextNode(w));
+    var p=document.createElement('span');p.className='pt';p.textContent='.';s.appendChild(p);
+    r.appendChild(s);
+  });
+  r.classList.add('on');
 })();
 </script>
 </body>
