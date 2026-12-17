@@ -663,17 +663,21 @@ h2.display{font-size:clamp(2.05rem,4.7vw,3.75rem);line-height:1.04;letter-spacin
 /* ====== Offre : Pack de fin d’année ====== */
 #ofDoc{margin-top:14px;background:#fff;color:#111;border-radius:12px;padding:16px;font-size:.82rem;line-height:1.5;max-height:420px;overflow:auto;white-space:pre-wrap;border-top:10px solid #18d97b}
 #ofSign{margin-top:14px}
+#ofName{display:block;width:100%}
 .of-arrow{display:block;width:100%;max-width:210px;margin:8px auto;overflow:visible;color:#18d97b}
 .of-arrow path{opacity:.18;animation:ofRun 1.1s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(24,217,123,.7))}
 .of-arrow path:nth-child(2){animation-delay:.18s}
 .of-arrow path:nth-child(3){animation-delay:.36s}
 @keyframes ofRun{35%{opacity:1}}
-@media(max-width:959px){.of-arrow{max-width:140px;margin:30px auto;transform:rotate(90deg)}}
 @media(prefers-reduced-motion:reduce){.of-arrow path{animation:none;opacity:1}}
 .of-read{font-size:1.25rem;font-weight:700;margin:6px 0 12px}
 @keyframes ofBlink{50%{opacity:.2;transform:translateX(10px)}}
 @keyframes ofDown{50%{opacity:.15;transform:rotate(90deg) translateX(12px)}}
-@media(max-width:959px){.of-arrow{max-width:130px;margin:22px auto;transform:rotate(90deg);animation-name:ofDown}}
+/* Mobile : la flèche pointe vers le bas. Le cadre est carré (120×120) pour que la rotation ne déborde pas : marge nette au-dessus (champ du nom) et en dessous. */
+@media(max-width:959px){.of-arrow{width:120px;height:120px;max-width:none;margin:30px auto;transform:rotate(90deg)}
+#ofName{margin-bottom:0}
+.of-recap{display:flex;flex-direction:column}
+#ofDoc{order:-1;margin:0 0 20px}}
 @media(prefers-reduced-motion:reduce){.of-arrow{animation:none}}
 #offre{position:relative;overflow:hidden;padding:96px 0 88px;border-top:1px solid var(--line)}
 #offre::before{content:"";position:absolute;right:-14%;top:-18%;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(24,217,123,.15),transparent);pointer-events:none}
