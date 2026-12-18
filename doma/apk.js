@@ -1,9 +1,11 @@
 /* ---------------------------------------------------------------------------
    Téléchargement de Doma pour Android — le SEUL endroit à modifier.
-   Tant que « url » est vide, aucun bouton de téléchargement n'apparaît sur le site
-   (la page affiche « Être prévenu du lancement »).
-   Quand votre fichier .apk est prêt, collez son adresse complète, par exemple :
-     url: "https://github.com/VOTRE-COMPTE/doma/releases/download/v0.1.0/doma.apk"
-   puis la version et la taille (facultatif), et publiez le site.
+   Remplacez VOTRE-NOM par votre nom d'utilisateur GitHub (une seule fois).
+   Pour une mise à jour : publiez une nouvelle release avec un fichier toujours
+   nommé doma.apk, puis changez seulement « version » et « size » ci-dessous.
 --------------------------------------------------------------------------- */
-window.DOMA_APK = { url: "", version: "", size: "" };
+window.DOMA_APK = {
+  url: "https://github.com/ZachFB/doma-releases/releases/latest/download/doma.apk",
+  version: "1.0.0",
+  size: "91 Mo"
+};
