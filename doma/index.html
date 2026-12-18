@@ -298,7 +298,69 @@
       .links a {
         color: var(--mut);
         text-decoration: none;
+        white-space: nowrap;
         transition: color 0.2s;
+      }
+      .links .mcta {
+        display: none;
+      }
+      .burger {
+        display: none;
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 50%;
+        cursor: pointer;
+        position: relative;
+        padding: 0;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .burger span {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition:
+          transform 0.25s,
+          opacity 0.2s,
+          top 0.25s;
+      }
+      .burger span:nth-child(1) {
+        top: 14px;
+      }
+      .burger span:nth-child(2) {
+        top: 20px;
+      }
+      .burger span:nth-child(3) {
+        top: 26px;
+      }
+      .nav.open .burger span:nth-child(1) {
+        top: 20px;
+        transform: rotate(45deg);
+      }
+      .nav.open .burger span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav.open .burger span:nth-child(3) {
+        top: 20px;
+        transform: rotate(-45deg);
+      }
+      .nav .act,
+      .nav .bb {
+        flex: none;
+      }
+      @media (min-width: 1101px) and (max-width: 1300px) {
+        .links {
+          gap: 18px;
+          font-size: 14.5px;
+        }
+        .sc .by {
+          display: none;
+        }
       }
       .links a:hover {
         color: var(--ink);
@@ -406,10 +468,46 @@
       footer b {
         color: var(--ink);
       }
-      @media (max-width: 900px) {
+      @media (max-width: 1100px) {
+        .burger {
+          display: block;
+        }
         .links {
           display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          gap: 0;
+          padding: 8px 24px 18px;
+          font-size: 17px;
+          background: var(--bg);
+          border-bottom: 1px solid var(--line);
+          box-shadow: var(--sh);
+          max-height: calc(100vh - 78px);
+          max-height: calc(100svh - 78px);
+          overflow-y: auto;
         }
+        .nav.open .links {
+          display: flex;
+        }
+        .links a {
+          padding: 15px 4px;
+          border-bottom: 1px solid var(--line);
+          color: var(--ink);
+        }
+        .links .mcta {
+          margin-top: 14px;
+          border: 0;
+          text-align: center;
+          color: #fff;
+          font-weight: 600;
+          border-radius: 14px;
+          background: linear-gradient(180deg, #c85f42, #8a3722);
+        }
+      }
+      @media (max-width: 900px) {
         section {
           padding: 76px 0;
         }
@@ -439,9 +537,15 @@
           height: 54px;
         }
       }
-      @media (max-width: 400px) {
-        .nav .btn.sm {
+      @media (max-width: 640px) {
+        .nav .act .btn.sm {
           display: none;
+        }
+        .links {
+          padding-inline: 14px;
+        }
+        .links .mcta {
+          display: block;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -2061,6 +2165,8 @@
         }
         .pcol {
           order: -1;
+          align-self: stretch;
+          width: 100%;
           top: calc(78px + env(safe-area-inset-top, 0px));
           height: calc(100vh - 96px);
           height: calc(100svh - 96px);
@@ -2250,11 +2356,11 @@
               <path d="M7 17L17 7M9 7h8v8" /></svg
           ></a>
         </div>
-        <nav class="links" aria-label="Navigation">
+        <nav class="links" id="menu" aria-label="Navigation">
           <a href="#fonctions">Fonctions</a
           ><a href="#etapes">Comment ça marche</a
           ><a href="#whatsapp">WhatsApp</a><a href="#tarifs">Tarifs</a
-          ><a href="#faq">Questions</a><a href="#telecharger" id="navdl" hidden>Télécharger</a>
+          ><a href="#faq">Questions</a><a href="#telecharger" id="navdl" hidden>Télécharger</a><a href="#contact" class="mcta">Nous contacter</a>
         </nav>
         <div class="act">
           <button
@@ -2271,7 +2377,17 @@
             ><svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
             </svg></button
-          ><a class="btn sm" href="#contact">Nous contacter</a>
+          ><a class="btn sm" href="#contact">Nous contacter</a
+          ><button
+            class="burger"
+            id="burger"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
@@ -3323,6 +3439,22 @@
     </script>
       <script>
       (function () {
+        /* Menu mobile : ouvrir / replier. */
+        var nav = document.querySelector(".nav"), bg = document.getElementById("burger");
+        function setMenu(o) {
+          nav.classList.toggle("open", o);
+          bg.setAttribute("aria-expanded", o ? "true" : "false");
+          bg.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu");
+        }
+        bg.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+        document.getElementById("menu").addEventListener("click", function (e) {
+          if (e.target.closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+        document.addEventListener("click", function (e) {
+          if (nav.classList.contains("open") && !nav.contains(e.target)) setMenu(false);
+        });
+        window.addEventListener("resize", function () { if (innerWidth > 1100) setMenu(false); });
         /* Le téléchargement s’active tout seul quand /doma/apk.js contient une adresse. */
         var A = window.DOMA_APK || {};
         if (!A.url) return;
